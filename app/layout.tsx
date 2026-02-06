@@ -1,12 +1,27 @@
 import { CartProvider } from "components/cart/cart-context";
+import { CustomCursor } from "components/custom-cursor";
 import { Navbar } from "components/layout/navbar";
 import { WelcomeToast } from "components/welcome-toast";
-import { GeistSans } from "geist/font/sans";
 import { getCart } from "lib/shopify";
+import { baseUrl } from "lib/utils";
+import { Crimson_Pro, DM_Sans } from "next/font/google";
 import { ReactNode } from "react";
 import { Toaster } from "sonner";
 import "./globals.css";
-import { baseUrl } from "lib/utils";
+
+const crimsonPro = Crimson_Pro({
+  weight: ["400", "600", "700"],
+  subsets: ["latin"],
+  variable: "--font-crimson",
+  display: "swap",
+});
+
+const dmSans = DM_Sans({
+  weight: ["400", "500", "700"],
+  subsets: ["latin"],
+  variable: "--font-dm-sans",
+  display: "swap",
+});
 
 const { SITE_NAME } = process.env;
 
@@ -31,8 +46,9 @@ export default async function RootLayout({
   const cart = getCart();
 
   return (
-    <html lang="en" className={GeistSans.variable}>
-      <body className="bg-neutral-50 text-black selection:bg-teal-300 dark:bg-neutral-900 dark:text-white dark:selection:bg-pink-500 dark:selection:text-white">
+    <html lang="es" className={`${dmSans.variable} ${crimsonPro.variable}`}>
+      <body className="bg-[#FFF9F0] text-[#2D2D2D] selection:bg-[#FFB8D1] selection:text-[#2D2D2D] font-body">
+        <CustomCursor />
         <CartProvider cartPromise={cart}>
           <Navbar />
           <main>

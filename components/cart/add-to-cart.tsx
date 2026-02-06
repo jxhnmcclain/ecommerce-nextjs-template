@@ -3,9 +3,11 @@
 import { PlusIcon } from "@heroicons/react/24/outline";
 import clsx from "clsx";
 import { addItem } from "components/cart/actions";
+import LoadingDots from "components/loading-dots";
 import { Product, ProductVariant } from "lib/shopify/types";
 import { useSearchParams } from "next/navigation";
 import { useActionState } from "react";
+import { useFormStatus } from "react-dom";
 import { useCart } from "./cart-context";
 
 function SubmitButton({
@@ -15,8 +17,9 @@ function SubmitButton({
   availableForSale: boolean;
   selectedVariantId: string | undefined;
 }) {
+  const { pending } = useFormStatus();
   const buttonClasses =
-    "relative flex w-full items-center justify-center rounded-full bg-blue-600 p-4 tracking-wide text-white";
+    "relative flex w-full items-center justify-center rounded-full bg-[#D23C3C] p-4 tracking-widest text-sm font-bold uppercase text-white transition-all hover:brightness-110 shadow-lg active:scale-95";
   const disabledClasses = "cursor-not-allowed opacity-60 hover:opacity-60";
 
   if (!availableForSale) {
@@ -37,7 +40,7 @@ function SubmitButton({
         <div className="absolute left-0 ml-4">
           <PlusIcon className="h-5" />
         </div>
-        Add To Cart
+        Add To Bag
       </button>
     );
   }
@@ -45,14 +48,16 @@ function SubmitButton({
   return (
     <button
       aria-label="Add to cart"
+      disabled={pending}
       className={clsx(buttonClasses, {
-        "hover:opacity-90": true,
+        "hover:brightness-110": true,
+        "cursor-not-allowed opacity-60": pending,
       })}
     >
       <div className="absolute left-0 ml-4">
-        <PlusIcon className="h-5" />
+        {pending ? <LoadingDots className="bg-white" /> : <PlusIcon className="h-5" />}
       </div>
-      Add To Cart
+      <span>Add To Bag</span>
     </button>
   );
 }

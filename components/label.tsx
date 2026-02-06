@@ -7,30 +7,27 @@ const Label = ({
   currencyCode,
   position = "bottom",
 }: {
-  title: string;
-  amount: string;
-  currencyCode: string;
+  title?: string;
+  amount?: string;
+  currencyCode?: string;
   position?: "bottom" | "center";
 }) => {
   return (
     <div
-      className={clsx(
-        "absolute bottom-0 left-0 flex w-full px-4 pb-4 @container/label",
-        {
-          "lg:px-20 lg:pb-[35%]": position === "center",
-        },
-      )}
+      className={clsx("absolute bottom-0 left-0 flex w-full px-4 pb-4", {
+        "lg:px-[20px] lg:pb-[20px]": position === "center",
+      })}
     >
-      <div className="flex items-center rounded-full border bg-white/70 p-1 text-xs font-semibold text-black backdrop-blur-md dark:border-neutral-800 dark:bg-black/70 dark:text-white">
-        <h3 className="mr-4 line-clamp-2 grow pl-2 leading-none tracking-tight">
-          {title}
-        </h3>
-        <Price
-          className="flex-none rounded-full bg-blue-600 p-2 text-white"
-          amount={amount}
-          currencyCode={currencyCode}
-          currencyCodeClassName="hidden @[275px]/label:inline"
-        />
+      <div className="flex items-center rounded-full bg-white/95 backdrop-blur-sm p-1 text-xs font-semibold text-[#2D2D2D] shadow-lg">
+        <h3 className="mr-4 line-clamp-2 flex-grow pl-2 leading-none tracking-tight">{title}</h3>
+        {amount && currencyCode && (
+          <Price
+            className="flex-none rounded-full bg-[#FFB8D1] p-2 text-[#2D2D2D]"
+            amount={amount}
+            currencyCode={currencyCode}
+            currencyCodeClassName="hidden @[275px]/label:inline"
+          />
+        )}
       </div>
     </div>
   );
